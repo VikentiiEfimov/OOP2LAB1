@@ -1,13 +1,12 @@
-﻿using OOP2LAB1.Core;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace OOP2LAB1.ViewModels
 {
-    public class TriggersViewModel : ViewModelBase
+    public partial class TriggersViewModel : ObservableObject
     {
+        [ObservableProperty]
         private bool _hasEmail;
-        public bool HasEmail { get => _hasEmail; set { _hasEmail = value; OnPropertyChanged(); } }
-
+        [ObservableProperty]
         private bool _hasAcceptedTerms;
-        public bool HasAcceptedTerms { get => _hasAcceptedTerms; set { _hasAcceptedTerms = value; OnPropertyChanged(); } }
     }
 }

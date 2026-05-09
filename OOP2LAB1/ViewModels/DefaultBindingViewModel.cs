@@ -1,14 +1,10 @@
-﻿using OOP2LAB1.Core;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace OOP2LAB1.ViewModels
 {
-    public class DefaultBindingViewModel : ViewModelBase
+    partial class DefaultBindingViewModel : ObservableObject
     {
+        [ObservableProperty]
         private string _userName = "Гость";
-        public string UserName
-        {
-            get => _userName;
-            set { _userName = value; OnPropertyChanged(); }
-        }
     }
 }

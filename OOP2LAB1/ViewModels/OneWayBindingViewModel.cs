@@ -1,25 +1,32 @@
-﻿using OOP2LAB1.Core;
-using System.Windows.Input;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace OOP2LAB1.ViewModels
 {
-    public class OneWayBindingViewModel : ViewModelBase
+    public partial class OneWayBindingViewModel : ObservableObject
     {
+        [ObservableProperty]
         private int _signalLevel;
-        public int SignalLevel
-        {
-            get => _signalLevel;
-            set { _signalLevel = value; OnPropertyChanged(); OnPropertyChanged(nameof(SignalText)); }
-        }
+
         public string SignalText => new string('■', SignalLevel) + new string('□', 5 - SignalLevel);
 
-        public ICommand IncreaseCommand { get; }
-        public ICommand DecreaseCommand { get; }
-
-        public OneWayBindingViewModel()
+        partial void OnSignalLevelChanged(int value)
         {
-            IncreaseCommand = new RelayCommand(() => { if (SignalLevel < 5) SignalLevel++; });
-            DecreaseCommand = new RelayCommand(() => { if (SignalLevel > 0) SignalLevel--; });
+            OnPropertyChanged(nameof(SignalText));
+        }
+
+        [RelayCommand]
+        private void Increase()
+        {
+            if (SignalLevel < 5)
+                SignalLevel++;
+        }
+
+        [RelayCommand]
+        private void Decrease()
+        {
+            if (SignalLevel > 0)
+                SignalLevel--;
         }
     }
 }

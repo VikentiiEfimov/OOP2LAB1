@@ -1,17 +1,13 @@
-﻿using OOP2LAB1.Core;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using System;
 using System.Windows.Threading;
 
 namespace OOP2LAB1.ViewModels
 {
-    public class OneTimeBindingViewModel : ViewModelBase
+    public partial class OneTimeBindingViewModel : ObservableObject
     {
+        [ObservableProperty]
         private string _startupTime = DateTime.Now.ToString("HH:mm:ss");
-        public string StartupTime
-        {
-            get => _startupTime;
-            set { _startupTime = value; OnPropertyChanged(); }
-        }
 
         public OneTimeBindingViewModel()
         {

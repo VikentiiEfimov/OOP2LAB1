@@ -1,14 +1,10 @@
-﻿using OOP2LAB1.Core;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace OOP2LAB1.ViewModels
 {
-    public class TwoWayBindingViewModel : ViewModelBase
+    public partial class TwoWayBindingViewModel : ObservableObject
     {
+        [ObservableProperty]
         private double _brightness = 0.5;
-        public double Brightness
-        {
-            get => _brightness;
-            set { _brightness = value; OnPropertyChanged(); }
-        }
     }
 }
