@@ -1,0 +1,113 @@
+﻿<UserControl x:Class="OOP2LAB1.Views.TriggersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:OOP2LAB1.ViewModels"
+             Margin="15">
+    <UserControl.DataContext>
+        <vm:TriggersViewModel />
+    </UserControl.DataContext>
+
+    <UserControl.Resources>
+        <Style x:Key="HoverButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="LightGray"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="Orange"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ClickAnimStyle" TargetType="Button">
+            <Style.Triggers>
+                <EventTrigger RoutedEvent="Button.Click">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetProperty="Opacity" 
+                                             To="0.3" Duration="0:0:0.1" AutoReverse="True"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <TextBlock Text="Триггеры в WPF" FontWeight="Bold" FontSize="16" Margin="0,0,0,15"/>
+
+        <!-- PropertyTrigger -->
+        <TextBlock Text="PropertyTrigger (IsMouseOver):"/>
+        <Button Content="Наведите на меня">
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Setter Property="Background" Value="LightGray"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="Orange"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+        </Button>
+
+        <!-- DataTrigger -->
+        <TextBlock Text="DataTrigger (если Email введён):" Margin="0,15,0,5"/>
+        <CheckBox Content="У меня есть Email" IsChecked="{Binding HasEmail}"/>
+        <TextBlock Text="Подписка возможна">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding HasEmail}" Value="True">
+                            <Setter Property="Text" Value="Отлично, Email получен!"/>
+                            <Setter Property="Foreground" Value="Green"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
+
+        <!-- EventTrigger -->
+        <TextBlock Text="EventTrigger (анимация при клике):" Margin="0,15,0,5"/>
+        <Button Content="Нажми меня">
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Style.Triggers>
+                        <EventTrigger RoutedEvent="Button.Click">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                 To="0.3" Duration="0:0:0.1" AutoReverse="True"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+        </Button>
+
+        <!-- MultiDataTrigger -->
+        <TextBlock Text="MultiDataTrigger (Email + согласие с условиями):" Margin="0,15,0,5"/>
+        <StackPanel Orientation="Horizontal">
+            <CheckBox Content="Email введён" IsChecked="{Binding HasEmail}" Margin="0,0,15,0"/>
+            <CheckBox Content="Согласен с условиями" IsChecked="{Binding HasAcceptedTerms}"/>
+        </StackPanel>
+        <TextBlock Text="Подписка недоступна">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Style.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding HasEmail}" Value="True"/>
+                                <Condition Binding="{Binding HasAcceptedTerms}" Value="True"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Text" Value="Всё готово для подписки!"/>
+                            <Setter Property="Foreground" Value="Blue"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                        </MultiDataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
+    </StackPanel>
+</UserControl>

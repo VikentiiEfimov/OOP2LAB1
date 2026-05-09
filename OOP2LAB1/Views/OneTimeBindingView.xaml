@@ -1,0 +1,21 @@
+﻿<UserControl x:Class="OOP2LAB1.Views.OneTimeBindingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:OOP2LAB1.ViewModels"
+             Margin="15">
+    <UserControl.DataContext>
+        <vm:OneTimeBindingViewModel />
+    </UserControl.DataContext>
+
+    <StackPanel>
+        <TextBlock Text="Одноразовая привязка (Mode=OneTime)" FontWeight="Bold"/>
+        <TextBlock Text="Ниже время, зафиксированное при старте (из VM):"/>
+        <TextBlock Text="{Binding StartupTime, Mode=OneTime}" FontSize="24" Margin="0,10"/>
+        <TextBlock Text="Прямая привязка к элементу (OneTime)" FontWeight="Bold" Margin="0,15,0,5"/>
+        <TextBox x:Name="sourceBox" Text="Исходный текст (не обновится)"/>
+        <TextBlock Text="{Binding Text, ElementName=sourceBox, Mode=OneTime}" 
+               Foreground="DarkGreen" />
+        <TextBlock Text="Примечание: изменение текста в поле не отразится в привязанном блоке (Mode=OneTime)." 
+               FontStyle="Italic"/>
+    </StackPanel>
+</UserControl>

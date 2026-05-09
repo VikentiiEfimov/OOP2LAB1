@@ -1,0 +1,23 @@
+﻿<UserControl x:Class="OOP2LAB1.Views.OneWayBindingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:OOP2LAB1.ViewModels"
+             Margin="15">
+    <UserControl.DataContext>
+        <vm:OneWayBindingViewModel />
+    </UserControl.DataContext>
+
+    <StackPanel>
+        <TextBlock Text="Односторонняя привязка (Mode=OneWay)" FontWeight="Bold"/>
+        <TextBlock Text="Уровень сигнала (изменяется только из VM):"/>
+        <TextBlock Text="{Binding SignalText, Mode=OneWay}" FontSize="20" Margin="0,10"/>
+        <StackPanel Orientation="Horizontal">
+            <Button Content="+" Command="{Binding IncreaseCommand}" Width="40" Margin="5"/>
+            <Button Content="-" Command="{Binding DecreaseCommand}" Width="40" Margin="5"/>
+        </StackPanel>
+        <TextBlock Text="Прямая привязка Slider → TextBlock (OneWay)" FontWeight="Bold" Margin="0,15,0,5"/>
+        <Slider x:Name="directSlider" Minimum="0" Maximum="10" Value="3"/>
+        <TextBlock Text="{Binding Value, ElementName=directSlider, Mode=OneWay, StringFormat='Значение: {0:F1}'}" 
+               Foreground="Purple"/>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,21 @@
+﻿<UserControl x:Class="OOP2LAB1.Views.TwoWayBindingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:OOP2LAB1.ViewModels"
+             Margin="15">
+    <UserControl.DataContext>
+        <vm:TwoWayBindingViewModel />
+    </UserControl.DataContext>
+
+    <StackPanel>
+        <TextBlock Text="Двусторонняя привязка (Slider + TextBox) через ViewModel" FontWeight="Bold"/>
+        <Slider x:Name="vmSlider" Value="{Binding Brightness, Mode=TwoWay}" 
+                Minimum="0" Maximum="1" TickFrequency="0.1"/>
+        <TextBox Text="{Binding Brightness, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat=N2}" 
+                 Margin="0,10" Width="80"/>
+        <TextBlock Text="{Binding Brightness, StringFormat='Яркость (VM): {0:P0}'}"/>
+        <TextBlock Text="Прямая привязка к элементу (Slider → TextBlock)" FontWeight="Bold" Margin="0,15,0,5"/>
+        <Slider x:Name="elementSlider" Minimum="0" Maximum="1" TickFrequency="0.1" Value="0.3"/>
+        <TextBlock Text="{Binding Value, ElementName=elementSlider, StringFormat='Значение слайдера: {0:P0}'}" Foreground="Blue"/>
+     </StackPanel>
+</UserControl>
