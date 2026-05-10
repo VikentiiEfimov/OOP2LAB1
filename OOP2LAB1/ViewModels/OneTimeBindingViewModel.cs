@@ -1,13 +1,13 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using System;
 using System.Windows.Threading;
-using OOP2LAB1.Core;
+using LocalizationLibrary.Services;
 
 namespace OOP2LAB1.ViewModels
 {
     public partial class OneTimeBindingViewModel : ObservableObject
     {
-        public ResxStringProvider Strings => ResxStringProvider.Instance;
+        public ExternalLibStringProvider Strings => ExternalLibStringProvider.Instance;
 
         [ObservableProperty]
         private string _startupTime = DateTime.Now.ToString("HH:mm:ss");
@@ -17,7 +17,7 @@ namespace OOP2LAB1.ViewModels
             var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
             timer.Tick += (s, e) =>
             {
-                StartupTime = ResxStringProvider.Instance.MsgUpdated;
+                StartupTime = ExternalLibStringProvider.Instance.MsgUpdated;
                 timer.Stop();
             };
             timer.Start();

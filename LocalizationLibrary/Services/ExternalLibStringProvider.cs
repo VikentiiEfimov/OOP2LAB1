@@ -1,17 +1,17 @@
 ﻿using System.ComponentModel;
 
-namespace OOP2LAB1.Core
+namespace LocalizationLibrary.Services
 {
-    public class ResxStringProvider : INotifyPropertyChanged
+    public class ExternalLibStringProvider : INotifyPropertyChanged
     {
-        private static Lazy<ResxStringProvider> _instance = new(() => new ResxStringProvider());
-        public static ResxStringProvider Instance => _instance.Value;
+        private static readonly Lazy<ExternalLibStringProvider> _instance = new(() => new ExternalLibStringProvider());
+        public static ExternalLibStringProvider Instance => _instance.Value;
 
-        private ResxLocalizationService _loc = ResxLocalizationService.Instance;
+        private readonly ExternalLibLocalizationService _loc = ExternalLibLocalizationService.Instance;
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        public ResxStringProvider()
+        public ExternalLibStringProvider()
         {
             _loc.PropertyChanged += (s, e) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string.Empty));
         }

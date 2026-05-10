@@ -1,11 +1,11 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
-using OOP2LAB1.Core;
+using LocalizationLibrary.Services; 
 
 namespace OOP2LAB1.ViewModels
 {
     partial class DefaultBindingViewModel : ObservableObject
     {
-        public ResxStringProvider Strings => ResxStringProvider.Instance;
+        public ExternalLibStringProvider Strings => ExternalLibStringProvider.Instance;
         [ObservableProperty]
         private string _userName = string.Empty;
     }

@@ -3,21 +3,21 @@ using System.Globalization;
 using System.Resources;
 using System.Runtime.CompilerServices;
 
-namespace OOP2LAB1.Core
+namespace LocalizationLibrary.Services
 {
-    public class ResxLocalizationService : INotifyPropertyChanged
+    public class ExternalLibLocalizationService : INotifyPropertyChanged
     {
-        private static ResxLocalizationService _instance;
-        public static ResxLocalizationService Instance => _instance ??= new ResxLocalizationService();
+        private static ExternalLibLocalizationService _instance;
+        public static ExternalLibLocalizationService Instance => _instance ??= new ExternalLibLocalizationService();
 
         private readonly ResourceManager _resourceManager;
         private CultureInfo _currentCulture;
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        private ResxLocalizationService()
+        private ExternalLibLocalizationService()
         {
-            _resourceManager = new ResourceManager("OOP2LAB1.Localization.Resources", typeof(ResxLocalizationService).Assembly);
+            _resourceManager = new ResourceManager("LocalizationLibrary.Localization.Resources", typeof(ExternalLibLocalizationService).Assembly);
             _currentCulture = CultureInfo.CurrentUICulture;
         }
 

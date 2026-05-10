@@ -1,8 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using LocalizationLibrary.Services;
 using System.Collections.ObjectModel;
 using System.Globalization;
-using OOP2LAB1.Core;
 
 namespace OOP2LAB1.ViewModels
 {
@@ -14,7 +14,7 @@ namespace OOP2LAB1.ViewModels
         [ObservableProperty]
         private LanguageViewModel? _selectedLanguage;
 
-        public ResxStringProvider Strings { get; } = new ResxStringProvider();
+        public ExternalLibStringProvider Strings { get; } = new ExternalLibStringProvider();
 
         public MainViewModel()
         {
@@ -31,7 +31,7 @@ namespace OOP2LAB1.ViewModels
         {
             if (SelectedLanguage == null) return;
             var culture = new CultureInfo(SelectedLanguage.CultureCode);
-            ResxLocalizationService.Instance.CurrentCulture = culture;
+            ExternalLibLocalizationService.Instance.CurrentCulture = culture;
         }
     }
 }
