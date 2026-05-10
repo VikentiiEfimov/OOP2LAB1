@@ -1,10 +1,12 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using OOP2LAB1.Core;
 
 namespace OOP2LAB1.ViewModels
 {
     public partial class OneWayBindingViewModel : ObservableObject
     {
+        public ResxStringProvider Strings => ResxStringProvider.Instance;
         [ObservableProperty]
         private int _signalLevel;
 

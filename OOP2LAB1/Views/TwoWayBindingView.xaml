@@ -14,13 +14,13 @@
 
     <StackPanel>
         <TextBlock x:Name="BrightnessFormatProxy"
-                   Text="{DynamicResource TwoWayBinding_BrightnessFormat}"
+                   Text="{Binding Strings.TwoWayBinding_BrightnessFormat}"
                    Visibility="Collapsed" />
         <TextBlock x:Name="SliderValueFormatProxy"
-                   Text="{DynamicResource TwoWayBinding_SliderValueFormat}"
+                   Text="{Binding Strings.TwoWayBinding_SliderValueFormat}"
                    Visibility="Collapsed" />
 
-        <TextBlock Text="{DynamicResource TwoWayBinding_Title}" FontWeight="Bold"/>
+        <TextBlock Text="{Binding Strings.TwoWayBinding_Title}" FontWeight="Bold"/>
         <Slider x:Name="vmSlider" Value="{Binding Brightness, Mode=TwoWay}" 
                 Minimum="0" Maximum="1" TickFrequency="0.1"/>
         <TextBox Text="{Binding Brightness, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat=N2}" 
@@ -35,7 +35,7 @@
             </TextBlock.Text>
         </TextBlock>
 
-        <TextBlock Text="{DynamicResource TwoWayBinding_ElementTitle}" FontWeight="Bold" Margin="0,15,0,5"/>
+        <TextBlock Text="{Binding Strings.TwoWayBinding_ElementTitle}" FontWeight="Bold" Margin="0,15,0,5"/>
         <Slider x:Name="elementSlider" Minimum="0" Maximum="1" TickFrequency="0.1" Value="0.3"/>
 
         <TextBlock Foreground="Blue">

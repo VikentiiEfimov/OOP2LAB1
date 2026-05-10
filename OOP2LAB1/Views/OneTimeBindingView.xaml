@@ -8,14 +8,14 @@
     </UserControl.DataContext>
 
     <StackPanel>
-        <TextBlock Text="{DynamicResource OneTimeBinding_Title}" FontWeight="Bold"/>
-        <TextBlock Text="{DynamicResource OneTimeBinding_Description}"/>
+        <TextBlock Text="{Binding Strings.OneTimeBinding_Title}" FontWeight="Bold"/>
+        <TextBlock Text="{Binding Strings.OneTimeBinding_Description}"/>
         <TextBlock Text="{Binding StartupTime, Mode=OneTime}" FontSize="24" Margin="0,10"/>
-        <TextBlock Text="{DynamicResource OneTimeBinding_ElementTitle}" FontWeight="Bold" Margin="0,15,0,5"/>
-        <TextBox x:Name="sourceBox" Text="{DynamicResource OneTimeBinding_SourceText}"/>
+        <TextBlock Text="{Binding Strings.OneTimeBinding_ElementTitle}" FontWeight="Bold" Margin="0,15,0,5"/>
+        <TextBox x:Name="sourceBox" Text="{Binding Strings.OneTimeBinding_SourceText, Mode=OneWay}"/>
         <TextBlock Text="{Binding Text, ElementName=sourceBox, Mode=OneTime}" 
                    Foreground="DarkGreen" />
-        <TextBlock Text="{DynamicResource OneTimeBinding_Note}" 
+        <TextBlock Text="{Binding Strings.OneTimeBinding_Note}" 
                    FontStyle="Italic"/>
     </StackPanel>
 </UserControl>

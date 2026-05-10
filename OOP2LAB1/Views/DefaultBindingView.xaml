@@ -14,11 +14,11 @@
 
     <StackPanel>
         <TextBlock x:Name="GreetingFormatProxy"
-                   Text="{DynamicResource DefaultBinding_GreetingFormat}"
+                   Text="{Binding Strings.DefaultBinding_GreetingFormat, Mode=OneWay}"
                    Visibility="Collapsed" />
 
-        <TextBlock Text="{DynamicResource DefaultBinding_Title}" FontWeight="Bold"/>
-        <TextBox Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}" Margin="0,5"/>
+        <TextBlock Text="{Binding Strings.DefaultBinding_Title, Mode=OneWay}" FontWeight="Bold"/>
+        <TextBox Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Margin="0,5"/>
 
         <TextBlock Foreground="Green">
             <TextBlock.Text>
@@ -29,8 +29,8 @@
             </TextBlock.Text>
         </TextBlock>
 
-        <TextBlock Text="{DynamicResource DefaultBinding_ElementNameTitle}" FontWeight="Bold" Margin="0,15,0,5"/>
-        <TextBox x:Name="ElementSourceBox" Text="{DynamicResource DefaultBinding_Placeholder}" Margin="0,5"/>
-        <TextBlock Text="{Binding Text, ElementName=ElementSourceBox}" Foreground="Gray"/>
+        <TextBlock Text="{Binding Strings.DefaultBinding_ElementNameTitle, Mode=OneWay}" FontWeight="Bold" Margin="0,15,0,5"/>
+        <TextBox x:Name="ElementSourceBox" Text="{Binding Strings.DefaultBinding_Placeholder, Mode=OneWay}" Margin="0,5"/>
+        <TextBlock Text="{Binding Text, ElementName=ElementSourceBox, Mode=OneWay}" Foreground="Gray"/>
     </StackPanel>
 </UserControl>

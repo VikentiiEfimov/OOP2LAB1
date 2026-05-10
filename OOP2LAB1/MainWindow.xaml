@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:views="clr-namespace:OOP2LAB1.Views"
         xmlns:vm="clr-namespace:OOP2LAB1.ViewModels"
-        Title="{DynamicResource AppTitle}" 
+        Title="{Binding Strings.AppTitle}" 
         Height="700" Width="1000"
         WindowStartupLocation="CenterScreen"
         MinHeight="450" MinWidth="700">
@@ -19,7 +19,7 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,10">
-            <TextBlock Text="{DynamicResource LanguageLabel}" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="Bold"/>
+            <TextBlock Text="{Binding Strings.LanguageLabel}" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="Bold"/>
             <ComboBox ItemsSource="{Binding AvailableLanguages}"
                       SelectedItem="{Binding SelectedLanguage}"
                       DisplayMemberPath="DisplayName"
@@ -28,19 +28,19 @@
         </StackPanel>
 
         <TabControl Grid.Row="1" TabStripPlacement="Top">
-            <TabItem Header="{DynamicResource TabDefault}">
+            <TabItem Header="{Binding Strings.TabDefault}">
                 <views:DefaultBindingView />
             </TabItem>
-            <TabItem Header="{DynamicResource TabTwoWay}">
+            <TabItem Header="{Binding Strings.TabTwoWay}">
                 <views:TwoWayBindingView />
             </TabItem>
-            <TabItem Header="{DynamicResource TabOneTime}">
+            <TabItem Header="{Binding Strings.TabOneTime}">
                 <views:OneTimeBindingView />
             </TabItem>
-            <TabItem Header="{DynamicResource TabOneWay}">
+            <TabItem Header="{Binding Strings.TabOneWay}">
                 <views:OneWayBindingView />
             </TabItem>
-            <TabItem Header="{DynamicResource TabTriggers}">
+            <TabItem Header="{Binding Strings.TabTriggers}">
                 <views:TriggersView />
             </TabItem>
         </TabControl>

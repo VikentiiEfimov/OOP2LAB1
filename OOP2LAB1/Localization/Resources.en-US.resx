@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+		<xsd:element name="root" msIsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="metadata">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+							<xsd:attribute name="type" type="xsd:string" />
+							<xsd:attribute name="mimetype" type="xsd:string" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="assembly">
+						<xsd:complexType>
+							<xsd:attribute name="alias" type="xsd:string" />
+							<xsd:attribute name="name" type="xsd:string" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msOrdinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msOrdinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" msOrdinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msOrdinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msOrdinal="4" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msOrdinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+
+	<data name="AppTitle" xml:space="preserve"><value>OOP2LAB1: Bindings &amp; Triggers</value></data>
+	<data name="TabDefault" xml:space="preserve"><value>Default Binding</value></data>
+	<data name="TabTwoWay" xml:space="preserve"><value>TwoWay Binding</value></data>
+	<data name="TabOneTime" xml:space="preserve"><value>OneTime Binding</value></data>
+	<data name="TabOneWay" xml:space="preserve"><value>OneWay Bindings</value></data>
+	<data name="TabTriggers" xml:space="preserve"><value>Triggers</value></data>
+
+	<data name="DefaultBinding_Title" xml:space="preserve"><value>1. Default Binding (TextBox.Text → TwoWay)</value></data>
+	<data name="DefaultBinding_ElementNameTitle" xml:space="preserve"><value>2. Direct binding to another element:</value></data>
+	<data name="DefaultBinding_Placeholder" xml:space="preserve"><value>Enter something</value></data>
+	<data name="DefaultBinding_GreetingFormat" xml:space="preserve"><value>Hello, {0}!</value></data>
+
+	<data name="OneTimeBinding_Title" xml:space="preserve"><value>OneTime Binding (Mode=OneTime)</value></data>
+	<data name="OneTimeBinding_Description" xml:space="preserve"><value>Time captured at startup (from VM):</value></data>
+	<data name="OneTimeBinding_ElementTitle" xml:space="preserve"><value>Direct binding to element (OneTime)</value></data>
+	<data name="OneTimeBinding_SourceText" xml:space="preserve"><value>Original text (won't update)</value></data>
+	<data name="OneTimeBinding_Note" xml:space="preserve"><value>Note: changing text in the box will not update the bound label (Mode=OneTime).</value></data>
+
+	<data name="OneWayBinding_Title" xml:space="preserve"><value>OneWay Binding (Mode=OneWay)</value></data>
+	<data name="OneWayBinding_Description" xml:space="preserve"><value>Signal level (updated from VM only):</value></data>
+	<data name="OneWayBinding_ElementTitle" xml:space="preserve"><value>Direct Slider → TextBlock binding (OneWay)</value></data>
+	<data name="OneWayBinding_ValueFormat" xml:space="preserve"><value>Value: {0:F1}</value></data>
+
+	<data name="TwoWayBinding_Title" xml:space="preserve"><value>TwoWay Binding (Slider + TextBox) via ViewModel</value></data>
+	<data name="TwoWayBinding_BrightnessFormat" xml:space="preserve"><value>Brightness (VM): {0:P0}</value></data>
+	<data name="TwoWayBinding_ElementTitle" xml:space="preserve"><value>Direct element binding (Slider → TextBlock)</value></data>
+	<data name="TwoWayBinding_SliderValueFormat" xml:space="preserve"><value>Slider value: {0:P0}</value></data>
+
+	<data name="TriggersView_Title" xml:space="preserve"><value>Triggers in WPF</value></data>
+	<data name="TriggersView_PropertyTriggerLabel" xml:space="preserve"><value>PropertyTrigger (IsMouseOver):</value></data>
+	<data name="TriggersView_HoverButton" xml:space="preserve"><value>Hover over me</value></data>
+	<data name="TriggersView_DataTriggerLabel" xml:space="preserve"><value>DataTrigger (if Email entered):</value></data>
+	<data name="TriggersView_EmailCheckBox" xml:space="preserve"><value>I have an Email</value></data>
+	<data name="TriggersView_DataTriggerInactiveText" xml:space="preserve"><value>Subscription possible</value></data>
+	<data name="TriggersView_DataTriggerActiveText" xml:space="preserve"><value>Great, Email received!</value></data>
+	<data name="TriggersView_EventTriggerLabel" xml:space="preserve"><value>EventTrigger (animation on click):</value></data>
+	<data name="TriggersView_ClickButton" xml:space="preserve"><value>Click me</value></data>
+	<data name="TriggersView_MultiTriggerLabel" xml:space="preserve"><value>MultiDataTrigger (Email + accepted terms):</value></data>
+	<data name="TriggersView_EmailCondition" xml:space="preserve"><value>Email entered</value></data>
+	<data name="TriggersView_TermsCondition" xml:space="preserve"><value>I agree to the terms</value></data>
+	<data name="TriggersView_MultiTriggerInactiveText" xml:space="preserve"><value>Subscription unavailable</value></data>
+	<data name="TriggersView_MultiTriggerActiveText" xml:space="preserve"><value>Ready to subscribe!</value></data>
+
+	<data name="MsgUpdated" xml:space="preserve"><value>Updated in VM!</value></data>
+	<data name="LanguageLabel" xml:space="preserve"><value>Language:</value></data>
+</root>

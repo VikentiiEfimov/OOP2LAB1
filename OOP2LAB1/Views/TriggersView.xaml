@@ -33,10 +33,15 @@
     </UserControl.Resources>
 
     <StackPanel>
-        <TextBlock Text="{DynamicResource TriggersView_Title}" FontWeight="Bold" FontSize="16" Margin="0,0,0,15"/>
+        <TextBlock x:Name="InactiveText" Text="{Binding Strings.TriggersView_DataTriggerInactiveText}" Visibility="Collapsed"/>
+        <TextBlock x:Name="ActiveText"   Text="{Binding Strings.TriggersView_DataTriggerActiveText}"   Visibility="Collapsed"/>
+        <TextBlock x:Name="MultiInactive" Text="{Binding Strings.TriggersView_MultiTriggerInactiveText}" Visibility="Collapsed"/>
+        <TextBlock x:Name="MultiActive"   Text="{Binding Strings.TriggersView_MultiTriggerActiveText}"   Visibility="Collapsed"/>
 
-        <TextBlock Text="{DynamicResource TriggersView_PropertyTriggerLabel}"/>
-        <Button Content="{DynamicResource TriggersView_HoverButton}">
+        <TextBlock Text="{Binding Strings.TriggersView_Title}" FontWeight="Bold" FontSize="16" Margin="0,0,0,15"/>
+
+        <TextBlock Text="{Binding Strings.TriggersView_PropertyTriggerLabel}"/>
+        <Button Content="{Binding Strings.TriggersView_HoverButton}">
             <Button.Style>
                 <Style TargetType="Button">
                     <Setter Property="Background" Value="LightGray"/>
@@ -50,15 +55,15 @@
             </Button.Style>
         </Button>
 
-        <TextBlock Text="{DynamicResource TriggersView_DataTriggerLabel}" Margin="0,15,0,5"/>
-        <CheckBox Content="{DynamicResource TriggersView_EmailCheckBox}" IsChecked="{Binding HasEmail}"/>
+        <TextBlock Text="{Binding Strings.TriggersView_DataTriggerLabel}" Margin="0,15,0,5"/>
+        <CheckBox Content="{Binding Strings.TriggersView_EmailCheckBox}" IsChecked="{Binding HasEmail}"/>
         <TextBlock>
             <TextBlock.Style>
                 <Style TargetType="TextBlock">
-                    <Setter Property="Text" Value="{DynamicResource TriggersView_DataTriggerInactiveText}"/>
+                    <Setter Property="Text" Value="{Binding Text, ElementName=InactiveText}"/>
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding HasEmail}" Value="True">
-                            <Setter Property="Text" Value="{DynamicResource TriggersView_DataTriggerActiveText}"/>
+                            <Setter Property="Text" Value="{Binding Text, ElementName=ActiveText}"/>
                             <Setter Property="Foreground" Value="Green"/>
                         </DataTrigger>
                     </Style.Triggers>
@@ -66,8 +71,8 @@
             </TextBlock.Style>
         </TextBlock>
 
-        <TextBlock Text="{DynamicResource TriggersView_EventTriggerLabel}" Margin="0,15,0,5"/>
-        <Button Content="{DynamicResource TriggersView_ClickButton}">
+        <TextBlock Text="{Binding Strings.TriggersView_EventTriggerLabel}" Margin="0,15,0,5"/>
+        <Button Content="{Binding Strings.TriggersView_ClickButton}">
             <Button.Style>
                 <Style TargetType="Button">
                     <Style.Triggers>
@@ -84,22 +89,22 @@
             </Button.Style>
         </Button>
 
-        <TextBlock Text="{DynamicResource TriggersView_MultiTriggerLabel}" Margin="0,15,0,5"/>
+        <TextBlock Text="{Binding Strings.TriggersView_MultiTriggerLabel}" Margin="0,15,0,5"/>
         <StackPanel Orientation="Horizontal">
-            <CheckBox Content="{DynamicResource TriggersView_EmailCondition}" IsChecked="{Binding HasEmail}" Margin="0,0,15,0"/>
-            <CheckBox Content="{DynamicResource TriggersView_TermsCondition}" IsChecked="{Binding HasAcceptedTerms}"/>
+            <CheckBox Content="{Binding Strings.TriggersView_EmailCondition}" IsChecked="{Binding HasEmail}" Margin="0,0,15,0"/>
+            <CheckBox Content="{Binding Strings.TriggersView_TermsCondition}" IsChecked="{Binding HasAcceptedTerms}"/>
         </StackPanel>
         <TextBlock>
             <TextBlock.Style>
                 <Style TargetType="TextBlock">
-                    <Setter Property="Text" Value="{DynamicResource TriggersView_MultiTriggerInactiveText}"/>
+                    <Setter Property="Text" Value="{Binding Text, ElementName=MultiInactive}"/>
                     <Style.Triggers>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
                                 <Condition Binding="{Binding HasEmail}" Value="True"/>
                                 <Condition Binding="{Binding HasAcceptedTerms}" Value="True"/>
                             </MultiDataTrigger.Conditions>
-                            <Setter Property="Text" Value="{DynamicResource TriggersView_MultiTriggerActiveText}"/>
+                            <Setter Property="Text" Value="{Binding Text, ElementName=MultiActive}"/>
                             <Setter Property="Foreground" Value="Blue"/>
                             <Setter Property="FontWeight" Value="Bold"/>
                         </MultiDataTrigger>

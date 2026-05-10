@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+		<xsd:element name="root" msIsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="metadata">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+							<xsd:attribute name="type" type="xsd:string" />
+							<xsd:attribute name="mimetype" type="xsd:string" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="assembly">
+						<xsd:complexType>
+							<xsd:attribute name="alias" type="xsd:string" />
+							<xsd:attribute name="name" type="xsd:string" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msOrdinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msOrdinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" msOrdinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msOrdinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msOrdinal="4" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msOrdinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+
+	<data name="AppTitle" xml:space="preserve"><value>OOP2LAB1: Привязки и Триггеры</value></data>
+	<data name="TabDefault" xml:space="preserve"><value>Привязка по умолчанию</value></data>
+	<data name="TabTwoWay" xml:space="preserve"><value>Двухсторонняя привязка</value></data>
+	<data name="TabOneTime" xml:space="preserve"><value>Одноразовая привязка</value></data>
+	<data name="TabOneWay" xml:space="preserve"><value>Односторонние привязки</value></data>
+	<data name="TabTriggers" xml:space="preserve"><value>Триггеры</value></data>
+
+	<data name="DefaultBinding_Title" xml:space="preserve"><value>1. Привязка по умолчанию (TextBox.Text → TwoWay)</value></data>
+	<data name="DefaultBinding_ElementNameTitle" xml:space="preserve"><value>2. Прямая привязка к другому элементу:</value></data>
+	<data name="DefaultBinding_Placeholder" xml:space="preserve"><value>Введите что-нибудь</value></data>
+	<data name="DefaultBinding_GreetingFormat" xml:space="preserve"><value>Привет, {0}!</value></data>
+
+	<data name="OneTimeBinding_Title" xml:space="preserve"><value>Одноразовая привязка (Mode=OneTime)</value></data>
+	<data name="OneTimeBinding_Description" xml:space="preserve"><value>Ниже время, зафиксированное при старте (из VM):</value></data>
+	<data name="OneTimeBinding_ElementTitle" xml:space="preserve"><value>Прямая привязка к элементу (OneTime)</value></data>
+	<data name="OneTimeBinding_SourceText" xml:space="preserve"><value>Исходный текст (не обновится)</value></data>
+	<data name="OneTimeBinding_Note" xml:space="preserve"><value>Примечание: изменение текста в поле не отразится в привязанном блоке (Mode=OneTime).</value></data>
+
+	<data name="OneWayBinding_Title" xml:space="preserve"><value>Односторонняя привязка (Mode=OneWay)</value></data>
+	<data name="OneWayBinding_Description" xml:space="preserve"><value>Уровень сигнала (изменяется только из VM):</value></data>
+	<data name="OneWayBinding_ElementTitle" xml:space="preserve"><value>Прямая привязка Slider → TextBlock (OneWay)</value></data>
+	<data name="OneWayBinding_ValueFormat" xml:space="preserve"><value>Значение: {0:F1}</value></data>
+
+	<data name="TwoWayBinding_Title" xml:space="preserve"><value>Двусторонняя привязка (Slider + TextBox) через ViewModel</value></data>
+	<data name="TwoWayBinding_BrightnessFormat" xml:space="preserve"><value>Яркость (VM): {0:P0}</value></data>
+	<data name="TwoWayBinding_ElementTitle" xml:space="preserve"><value>Прямая привязка к элементу (Slider → TextBlock)</value></data>
+	<data name="TwoWayBinding_SliderValueFormat" xml:space="preserve"><value>Значение слайдера: {0:P0}</value></data>
+
+	<data name="TriggersView_Title" xml:space="preserve"><value>Триггеры в WPF</value></data>
+	<data name="TriggersView_PropertyTriggerLabel" xml:space="preserve"><value>PropertyTrigger (IsMouseOver):</value></data>
+	<data name="TriggersView_HoverButton" xml:space="preserve"><value>Наведите на меня</value></data>
+	<data name="TriggersView_DataTriggerLabel" xml:space="preserve"><value>DataTrigger (если Email введён):</value></data>
+	<data name="TriggersView_EmailCheckBox" xml:space="preserve"><value>У меня есть Email</value></data>
+	<data name="TriggersView_DataTriggerInactiveText" xml:space="preserve"><value>Подписка возможна</value></data>
+	<data name="TriggersView_DataTriggerActiveText" xml:space="preserve"><value>Отлично, Email получен!</value></data>
+	<data name="TriggersView_EventTriggerLabel" xml:space="preserve"><value>EventTrigger (анимация при клике):</value></data>
+	<data name="TriggersView_ClickButton" xml:space="preserve"><value>Нажми меня</value></data>
+	<data name="TriggersView_MultiTriggerLabel" xml:space="preserve"><value>MultiDataTrigger (Email + согласие с условиями):</value></data>
+	<data name="TriggersView_EmailCondition" xml:space="preserve"><value>Email введён</value></data>
+	<data name="TriggersView_TermsCondition" xml:space="preserve"><value>Согласен с условиями</value></data>
+	<data name="TriggersView_MultiTriggerInactiveText" xml:space="preserve"><value>Подписка недоступна</value></data>
+	<data name="TriggersView_MultiTriggerActiveText" xml:space="preserve"><value>Всё готово для подписки!</value></data>
+
+	<data name="MsgUpdated" xml:space="preserve"><value>Обновлено в VM!</value></data>
+	<data name="LanguageLabel" xml:space="preserve"><value>Язык:</value></data>
+</root>

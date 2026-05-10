@@ -24,7 +24,7 @@ namespace OOP2LAB1
         {
             if (DataContext is MainViewModel vm && vm.SelectedLanguage != null)
             {
-                Core.LocalizationService.SetCulture(vm.SelectedLanguage.CultureCode);
+                vm.ChangeLanguageCommand.Execute(null);
             }
         }
     }

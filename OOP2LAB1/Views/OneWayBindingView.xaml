@@ -13,20 +13,19 @@
     </UserControl.Resources>
 
     <StackPanel>
-        <!-- Прокси для формата значения слайдера -->
         <TextBlock x:Name="ValueFormatProxy"
-                   Text="{DynamicResource OneWayBinding_ValueFormat}"
+                   Text="{Binding Strings.OneWayBinding_ValueFormat}"
                    Visibility="Collapsed" />
 
-        <TextBlock Text="{DynamicResource OneWayBinding_Title}" FontWeight="Bold"/>
-        <TextBlock Text="{DynamicResource OneWayBinding_Description}"/>
+        <TextBlock Text="{Binding Strings.OneWayBinding_Title}" FontWeight="Bold"/>
+        <TextBlock Text="{Binding Strings.OneWayBinding_Description}"/>
         <TextBlock Text="{Binding SignalText, Mode=OneWay}" FontSize="20" Margin="0,10"/>
         <StackPanel Orientation="Horizontal">
             <Button Content="+" Command="{Binding IncreaseCommand}" Width="40" Margin="5"/>
             <Button Content="-" Command="{Binding DecreaseCommand}" Width="40" Margin="5"/>
         </StackPanel>
 
-        <TextBlock Text="{DynamicResource OneWayBinding_ElementTitle}" FontWeight="Bold" Margin="0,15,0,5"/>
+        <TextBlock Text="{Binding Strings.OneWayBinding_ElementTitle}" FontWeight="Bold" Margin="0,15,0,5"/>
         <Slider x:Name="directSlider" Minimum="0" Maximum="10" Value="3"/>
 
         <TextBlock Foreground="Purple">
