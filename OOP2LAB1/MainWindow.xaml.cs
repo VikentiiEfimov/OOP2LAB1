@@ -8,17 +8,24 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using OOP2LAB1.ViewModels;
 
 namespace OOP2LAB1
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
+
     public partial class MainWindow : Window
     {
-        public MainWindow()
+        public MainWindow() => InitializeComponent();
+
+        private void LanguageComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            InitializeComponent();
+            if (DataContext is MainViewModel vm && vm.SelectedLanguage != null)
+            {
+                Core.LocalizationService.SetCulture(vm.SelectedLanguage.CultureCode);
+            }
         }
     }
 }

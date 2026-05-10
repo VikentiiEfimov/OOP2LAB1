@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using System;
 using System.Windows.Threading;
+using OOP2LAB1.Core;
 
 namespace OOP2LAB1.ViewModels
 {
@@ -12,7 +13,11 @@ namespace OOP2LAB1.ViewModels
         public OneTimeBindingViewModel()
         {
             var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
-            timer.Tick += (s, e) => { StartupTime = "Обновлено в VM!"; timer.Stop(); };
+            timer.Tick += (s, e) =>
+            {
+                StartupTime = LocalizationService.GetString("MsgUpdated");
+                timer.Stop();
+            };
             timer.Start();
         }
     }

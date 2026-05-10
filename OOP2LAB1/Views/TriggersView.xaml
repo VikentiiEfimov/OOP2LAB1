@@ -33,11 +33,10 @@
     </UserControl.Resources>
 
     <StackPanel>
-        <TextBlock Text="Триггеры в WPF" FontWeight="Bold" FontSize="16" Margin="0,0,0,15"/>
+        <TextBlock Text="{DynamicResource TriggersView_Title}" FontWeight="Bold" FontSize="16" Margin="0,0,0,15"/>
 
-        <!-- PropertyTrigger -->
-        <TextBlock Text="PropertyTrigger (IsMouseOver):"/>
-        <Button Content="Наведите на меня">
+        <TextBlock Text="{DynamicResource TriggersView_PropertyTriggerLabel}"/>
+        <Button Content="{DynamicResource TriggersView_HoverButton}">
             <Button.Style>
                 <Style TargetType="Button">
                     <Setter Property="Background" Value="LightGray"/>
@@ -51,15 +50,15 @@
             </Button.Style>
         </Button>
 
-        <!-- DataTrigger -->
-        <TextBlock Text="DataTrigger (если Email введён):" Margin="0,15,0,5"/>
-        <CheckBox Content="У меня есть Email" IsChecked="{Binding HasEmail}"/>
-        <TextBlock Text="Подписка возможна">
+        <TextBlock Text="{DynamicResource TriggersView_DataTriggerLabel}" Margin="0,15,0,5"/>
+        <CheckBox Content="{DynamicResource TriggersView_EmailCheckBox}" IsChecked="{Binding HasEmail}"/>
+        <TextBlock>
             <TextBlock.Style>
                 <Style TargetType="TextBlock">
+                    <Setter Property="Text" Value="{DynamicResource TriggersView_DataTriggerInactiveText}"/>
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding HasEmail}" Value="True">
-                            <Setter Property="Text" Value="Отлично, Email получен!"/>
+                            <Setter Property="Text" Value="{DynamicResource TriggersView_DataTriggerActiveText}"/>
                             <Setter Property="Foreground" Value="Green"/>
                         </DataTrigger>
                     </Style.Triggers>
@@ -67,9 +66,8 @@
             </TextBlock.Style>
         </TextBlock>
 
-        <!-- EventTrigger -->
-        <TextBlock Text="EventTrigger (анимация при клике):" Margin="0,15,0,5"/>
-        <Button Content="Нажми меня">
+        <TextBlock Text="{DynamicResource TriggersView_EventTriggerLabel}" Margin="0,15,0,5"/>
+        <Button Content="{DynamicResource TriggersView_ClickButton}">
             <Button.Style>
                 <Style TargetType="Button">
                     <Style.Triggers>
@@ -77,7 +75,7 @@
                             <BeginStoryboard>
                                 <Storyboard>
                                     <DoubleAnimation Storyboard.TargetProperty="Opacity"
-                                                 To="0.3" Duration="0:0:0.1" AutoReverse="True"/>
+                                                     To="0.3" Duration="0:0:0.1" AutoReverse="True"/>
                                 </Storyboard>
                             </BeginStoryboard>
                         </EventTrigger>
@@ -86,22 +84,22 @@
             </Button.Style>
         </Button>
 
-        <!-- MultiDataTrigger -->
-        <TextBlock Text="MultiDataTrigger (Email + согласие с условиями):" Margin="0,15,0,5"/>
+        <TextBlock Text="{DynamicResource TriggersView_MultiTriggerLabel}" Margin="0,15,0,5"/>
         <StackPanel Orientation="Horizontal">
-            <CheckBox Content="Email введён" IsChecked="{Binding HasEmail}" Margin="0,0,15,0"/>
-            <CheckBox Content="Согласен с условиями" IsChecked="{Binding HasAcceptedTerms}"/>
+            <CheckBox Content="{DynamicResource TriggersView_EmailCondition}" IsChecked="{Binding HasEmail}" Margin="0,0,15,0"/>
+            <CheckBox Content="{DynamicResource TriggersView_TermsCondition}" IsChecked="{Binding HasAcceptedTerms}"/>
         </StackPanel>
-        <TextBlock Text="Подписка недоступна">
+        <TextBlock>
             <TextBlock.Style>
                 <Style TargetType="TextBlock">
+                    <Setter Property="Text" Value="{DynamicResource TriggersView_MultiTriggerInactiveText}"/>
                     <Style.Triggers>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
                                 <Condition Binding="{Binding HasEmail}" Value="True"/>
                                 <Condition Binding="{Binding HasAcceptedTerms}" Value="True"/>
                             </MultiDataTrigger.Conditions>
-                            <Setter Property="Text" Value="Всё готово для подписки!"/>
+                            <Setter Property="Text" Value="{DynamicResource TriggersView_MultiTriggerActiveText}"/>
                             <Setter Property="Foreground" Value="Blue"/>
                             <Setter Property="FontWeight" Value="Bold"/>
                         </MultiDataTrigger>
